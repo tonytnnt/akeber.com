@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthony Keber</title>
+<link rel="canonical" href="https://akeber.com/">
+<meta name="description" content="Geologist turned software developer in New York City.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --fg: #333; --bg: #fdfdfd; --rule: #ccc; --muted: #777;
+    --link: #0645ad; --visited: #551a8b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #ddd; --bg: #1a1a1a; --rule: #444; --muted: #999;
+            --link: #8ab4f8; --visited: #c58af9; }
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --fg: #333; --bg: #fdfdfd; --rule: #ccc; --muted: #777;
+    --link: #0645ad; --visited: #551a8b;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --fg: #ddd; --bg: #1a1a1a; --rule: #444; --muted: #999;
+    --link: #8ab4f8; --visited: #c58af9;
+  }
+  body {
+    max-width: 40em;
+    margin: 2em auto;
+    padding: 0 1em;
+    font: 1.1em/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+  }
+  a { color: var(--link); }
+  a:visited { color: var(--visited); }
+  h1, h2 { line-height: 1.2; }
+  h2 { margin-top: 2em; border-bottom: 1px solid var(--rule); }
+  nav a { margin-right: 1em; }
+  li { margin-bottom: 0.75em; }
+  footer { margin-top: 3em; font-size: 0.85em; color: var(--muted); }
+  #theme { float: right; font: inherit; font-size: 0.85em; cursor: pointer; }
+</style>
+<script>
+  // Optional light/dark override. Without JS the page just follows the system setting.
+  try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>Anthony Keber</h1>
+  <p>Geologist turned software developer. Python, Raspberry Pis, and the occasional submarine.</p>
+  <nav>
+    <button id="theme" type="button" hidden>Light/dark</button>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="about">
+  <h2>About</h2>
+  <p>
+    I go by Tony. I spent thirteen years as an environmental geologist: modeling groundwater,
+    writing site reports, and running geophysical surveys for unexploded ordnance
+    on Army installations. I still hold a Professional Geologist license.
+  </p>
+  <p>
+    In 2025 I finished a master's in computer science at the University of
+    Nebraska at Omaha. These days I live in Queens and write software, mostly
+    in Python, mostly for problems I find interesting.
+  </p>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <ul>
+    <li>
+      <strong>Pacific Patrol.</strong>
+      A pygame remake of <cite>Silent Service II</cite>, the WWII submarine sim,
+      rebuilt around a mouse-driven interface.
+      <!-- <a href="#">Source</a> -->
+    </li>
+    <li>
+      <strong>Convoy routing research.</strong>
+      My master's thesis, <cite>Ambush Avoidance in Bridge Routing: Adversarial
+      Games to Improve Convoy Success</cite>, uses game theory to plan convoy
+      routes that are harder to ambush.
+    </li>
+    <li>
+      <strong>ADS-B feeder.</strong>
+      A Raspberry Pi that listens for aircraft transponders and feeds the data
+      to flight tracking networks.
+    </li>
+    <li>
+      <strong>Remote exit node.</strong>
+      A Raspberry Pi 5 running Tailscale at my family's home in Omaha. Kept
+      deliberately boring so it never needs attention.
+    </li>
+  </ul>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <ul>
+    <li>GitHub: <a href="https://github.com/tonytnnt">github.com/tonytnnt</a></li>
+    <li>LinkedIn: <a href="https://www.linkedin.com/in/akeber">linkedin.com/in/akeber</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>No frameworks, no trackers, no cookies. Just HTML, plus a few lines of JavaScript for the light/dark button. Last updated December 2026.</p>
+</footer>
+
+<script>
+  var b = document.getElementById("theme");
+  b.hidden = false;
+  b.onclick = function () {
+    var root = document.documentElement;
+    var dark = root.dataset.theme ? root.dataset.theme === "dark"
+                                  : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+  };
+</script>
+
+</body>
+</html>
