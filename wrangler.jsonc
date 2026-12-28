@@ -12,5 +12,7 @@
   // No routes here on purpose: akeber.com and www.akeber.com are attached in the
   // dashboard, and a deploy leaves them alone when this file doesn't list them.
   // This turns off the extra *.workers.dev copy of the site.
-  "workers_dev": false
+  "workers_dev": false,
+  // Cloudflare needs this block, even empty, to build previews of pull requests.
+  "previews": {}
 }
