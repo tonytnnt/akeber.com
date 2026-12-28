@@ -1,0 +1,16 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "drop-74d7103c-082",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    // Only files in this folder are published.
+    "directory": "./public",
+    // Unknown addresses show the home page.
+    "not_found_handling": "single-page-application"
+  },
+  // No routes here on purpose: akeber.com and www.akeber.com are attached in the
+  // dashboard, and a deploy leaves them alone when this file doesn't list them.
+  // This turns off the extra *.workers.dev copy of the site.
+  "workers_dev": false
+}
